@@ -69,7 +69,7 @@ if ($keyword !== '') {
 }
 
 if ($brand !== '') {
-    $conditions[] = "COALESCE(NULLIF(p.Brand, ''), c.CategoryName) = ?";
+    $conditions[] = 'p.Brand = ?';
     $filterValues[] = $brand;
     $filterTypes .= 's';
 }
@@ -90,12 +90,12 @@ $filterTypes .= 'd';
 $whereClause = implode("\n        AND ", $conditions);
 
 $brandResult = $conn->query("
-    SELECT DISTINCT COALESCE(NULLIF(p.Brand, ''), c.CategoryName) AS Brand
+    SELECT DISTINCT p.Brand
     FROM products p
-    INNER JOIN categories c ON c.CategoryID = p.CategoryID
     WHERE p.IsActive = 1
-      AND c.IsActive = 1
-    ORDER BY Brand
+      AND p.Brand IS NOT NULL
+      AND TRIM(p.Brand) <> ''
+    ORDER BY p.Brand
 ");
 $brands = [];
 while ($brandRow = $brandResult->fetch_assoc()) {

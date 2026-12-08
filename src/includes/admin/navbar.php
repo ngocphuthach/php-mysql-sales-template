@@ -32,6 +32,9 @@
                         <a class="nav-link" href="/admin/products/">Sản phẩm</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="/admin/brands/">Thương hiệu</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="/admin/suppliers/">Nhà cung cấp</a>
                     </li>
                     <li class="nav-item">

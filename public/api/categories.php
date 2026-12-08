@@ -11,7 +11,8 @@ $sql = "
         ImageUrl
     FROM categories
     WHERE IsActive = 1
-    ORDER BY CategoryName
+      AND CategoryName IN ('Nam', 'Nữ', 'Unisex')
+    ORDER BY FIELD(CategoryName, 'Nam', 'Nữ', 'Unisex')
 ";
 
 $result = $conn->query($sql);

@@ -6,14 +6,16 @@ require_once '/var/www/src/config/database.php';
 $pageTitle = 'Maison Parfum | Cửa hàng nước hoa chính hãng';
 
 $brandsResult = $conn->query("
-    SELECT COALESCE(NULLIF(p.Brand, ''), c.CategoryName) AS Brand,
+    SELECT p.Brand,
            COUNT(*) AS ProductCount
     FROM products p
     INNER JOIN categories c ON c.CategoryID = p.CategoryID
     WHERE p.IsActive = 1
       AND c.IsActive = 1
-    GROUP BY COALESCE(NULLIF(p.Brand, ''), c.CategoryName)
-    ORDER BY Brand
+      AND p.Brand IS NOT NULL
+      AND TRIM(p.Brand) <> ''
+    GROUP BY p.Brand
+    ORDER BY p.Brand
     LIMIT 8
 ");
 $brands = $brandsResult->fetch_all(MYSQLI_ASSOC);
@@ -23,7 +25,7 @@ $productsResult = $conn->query("
     SELECT
         p.ProductID,
         p.ProductName,
-        COALESCE(NULLIF(p.Brand, ''), c.CategoryName) AS Brand,
+        p.Brand,
         p.Volume,
         p.Price,
         p.Discount,

@@ -262,13 +262,11 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
         <div class="col-lg-6">
 
-            <p class="text-muted mb-2">
-                <?=
-                    htmlspecialchars(
-                        $product['Brand'] ?: $product['CategoryName']
-                    )
-                ?>
-            </p>
+            <?php if (!empty($product['Brand'])): ?>
+                <p class="text-muted mb-2">
+                    <?= htmlspecialchars($product['Brand']) ?>
+                </p>
+            <?php endif; ?>
 
             <h1 class="mb-3">
                 <?=
@@ -322,10 +320,12 @@ require_once '/var/www/src/includes/frontend/navbar.php';
                     ?>
                 </dd>
 
-                <dt class="col-sm-4">Thương hiệu</dt>
-                <dd class="col-sm-8">
-                    <?= htmlspecialchars($product['Brand'] ?: $product['CategoryName']) ?>
-                </dd>
+                <?php if (!empty($product['Brand'])): ?>
+                    <dt class="col-sm-4">Thương hiệu</dt>
+                    <dd class="col-sm-8">
+                        <?= htmlspecialchars($product['Brand']) ?>
+                    </dd>
+                <?php endif; ?>
 
                 <?php if (!empty($product['Concentration'])): ?>
                     <dt class="col-sm-4">Nồng độ</dt>

@@ -12,7 +12,8 @@ $sql = "
         CategoryName,
         Description
     FROM categories
-    ORDER BY CategoryID
+    WHERE CategoryName IN ('Nam', 'Nữ', 'Unisex')
+    ORDER BY FIELD(CategoryName, 'Nam', 'Nữ', 'Unisex')
 ";
 
 $result = $conn->query($sql);
@@ -24,15 +25,13 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
 <div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-3">Danh mục sản phẩm</h2>
 
-        <h2>Quản lý danh mục</h2>
-
-        <a href="/admin/categories/create.php" class="btn btn-primary">
-            Thêm danh mục
-        </a>
-
-    </div>
+    <?php if (isset($_GET['fixed'])): ?>
+        <div class="alert alert-info">
+            Danh mục sản phẩm được cố định gồm Nam, Nữ và Unisex.
+        </div>
+    <?php endif; ?>
 
     <div class="table-responsive">
 
@@ -43,7 +42,6 @@ require_once '/var/www/src/includes/admin/navbar.php';
                     <th>ID</th>
                     <th>Tên danh mục</th>
                     <th>Mô tả</th>
-                    <th>Thao tác</th>
                 </tr>
             </thead>
 
@@ -64,31 +62,6 @@ require_once '/var/www/src/includes/admin/navbar.php';
                     <td>
                         <?= htmlspecialchars($category['Description'] ?? '') ?>
                     </td>
-
-                    <td>
-                     <a href="/admin/categories/edit.php?id=<?= $category['CategoryID'] ?>" class="btn btn-sm btn-warning">Sửa</a>
-
-                      <form
-                        action="/admin/categories/delete.php"
-        		method="post"
-        		class="d-inline"
-        		onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?');"
-    		     >
-        	      <input
-            			type="hidden"
-            			name="id"
-            			value="<?= $category['CategoryID'] ?>"
-        		>
-        		<button
-            			type="submit"
-            			class="btn btn-sm btn-danger"
-       			 >
-            			Xóa
-        		</button>
-    			</form>
-		</td>
-
-
 
                 </tr>
 

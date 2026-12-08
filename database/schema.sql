@@ -9,6 +9,14 @@ CREATE TABLE categories (
 ) CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
+CREATE TABLE brands (
+    BrandID INT AUTO_INCREMENT PRIMARY KEY,
+    BrandName VARCHAR(100) NOT NULL UNIQUE,
+    Description TEXT,
+    Country VARCHAR(100)
+) CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 CREATE TABLE suppliers (
     SupplierID INT AUTO_INCREMENT PRIMARY KEY,
     SupplierName VARCHAR(200) NOT NULL,

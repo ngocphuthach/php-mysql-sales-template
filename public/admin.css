@@ -13,7 +13,7 @@
     min-height: 100vh;
     background: var(--admin-paper);
     color: var(--admin-ink);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
 }
 
 .admin-masthead {
@@ -127,7 +127,7 @@
 .admin-body div.container.mt-4 > .d-flex h2,
 .admin-body div.container.mt-4 > h2 {
     color: var(--admin-ink);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
     font-weight: 650;
 }
 
@@ -264,7 +264,7 @@
 
 .admin-dashboard-intro h1 {
     margin: .3rem 0 .45rem;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
     font-size: clamp(1.8rem, 3vw, 2.4rem);
     font-weight: 650;
 }
@@ -333,7 +333,7 @@
 
 .admin-section-heading h2 {
     margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
     font-size: 1.45rem;
     font-weight: 650;
 }

@@ -7,8 +7,14 @@ requireEmployeeRole(['admin']);
 require_once '/var/www/src/config/database.php';
 
 $today = date('Y-m-d');
-$firstOfMonth = date('Y-m-01');
-$startDate = $_GET['start_date'] ?? $firstOfMonth;
+$firstOrderResult = $conn->query("
+    SELECT MIN(DATE(OrderDate)) AS FirstOrderDate
+    FROM orders
+");
+$firstOrderDate = $firstOrderResult->fetch_assoc()['FirstOrderDate'];
+$firstOrderResult->free();
+$defaultStartDate = $firstOrderDate ?: date('Y-m-01');
+$startDate = $_GET['start_date'] ?? $defaultStartDate;
 $endDate = $_GET['end_date'] ?? $today;
 $datePattern = '/^\d{4}-\d{2}-\d{2}$/';
 $startValid = preg_match($datePattern, $startDate)
@@ -19,7 +25,7 @@ $error = '';
 
 if (!$startValid || !$endValid || $startDate > $endDate) {
     $error = 'Khoảng thời gian không hợp lệ.';
-    $startDate = $firstOfMonth;
+    $startDate = $defaultStartDate;
     $endDate = $today;
 }
 

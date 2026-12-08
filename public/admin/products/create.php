@@ -19,10 +19,9 @@ $categoryResult = $conn->query($sqlCategories);
 $categories = $categoryResult->fetch_all(MYSQLI_ASSOC);
 
 $brandResult = $conn->query("
-    SELECT DISTINCT Brand
-    FROM products
-    WHERE Brand IS NOT NULL AND TRIM(Brand) <> ''
-    ORDER BY Brand
+    SELECT BrandName
+    FROM brands
+    ORDER BY BrandName
 ");
 $brands = $brandResult->fetch_all(MYSQLI_ASSOC);
 
@@ -86,6 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Số lượng tồn kho không hợp lệ.';
     } elseif ($categoryName === null) {
         $error = 'Vui lòng chọn danh mục.';
+    } elseif (
+        $brand !== ''
+        && !in_array($brand, array_column($brands, 'BrandName'), true)
+    ) {
+        $error = 'Vui lòng chọn thương hiệu trong danh sách.';
     } elseif ($supplierID <= 0) {
         $error = 'Vui lòng chọn nhà cung cấp.';
     } elseif (
@@ -422,21 +426,20 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
             <div class="col-md-4 mb-3">
                 <label for="brand" class="form-label">Thương hiệu</label>
-                <input
-                    type="text"
-                    class="form-control"
-                    id="brand"
-                    name="brand"
-                    list="brandSuggestions"
-                    maxlength="100"
-                    placeholder="Nhập hoặc chọn thương hiệu"
-                    value="<?= htmlspecialchars($_POST['brand'] ?? '') ?>"
-                >
-                <datalist id="brandSuggestions">
+                <select class="form-select" id="brand" name="brand">
+                    <option value="">-- Chọn thương hiệu --</option>
                     <?php foreach ($brands as $brandOption): ?>
-                        <option value="<?= htmlspecialchars($brandOption['Brand']) ?>">
+                        <option
+                            value="<?= htmlspecialchars($brandOption['BrandName']) ?>"
+                            <?= ($_POST['brand'] ?? '') === $brandOption['BrandName'] ? 'selected' : '' ?>
+                        >
+                            <?= htmlspecialchars($brandOption['BrandName']) ?>
+                        </option>
                     <?php endforeach; ?>
-                </datalist>
+                </select>
+                <div class="form-text">
+                    Nếu chưa có thương hiệu, hãy thêm trong mục Thương hiệu trước.
+                </div>
             </div>
 
             <div class="col-md-4 mb-3">
